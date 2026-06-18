@@ -1,0 +1,45 @@
+{
+  "manifest_version": 3,
+  "name": "Adrian Transcript Scraper",
+  "version": "1.0.0",
+  "description": "Extract transcripts from Adrian Cantrill's courses",
+  "permissions": [
+    "downloads",
+    "webRequest",
+    "storage",
+    "declarativeNetRequest"
+  ],
+  "host_permissions": [
+    "https://learn.cantrill.io/*",
+    "https://*.hotmart.com/*"
+  ],
+  "background": {
+    "service_worker": "assets/background.ts-CnLfOy5o.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://learn.cantrill.io/*"
+      ],
+      "js": [
+        "src/extension/content.ts-loader.js"
+      ]
+    }
+  ],
+  "action": {
+    "default_title": "Adrian Scraper"
+  },
+  "web_accessible_resources": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "resources": [
+        "**/*",
+        "*"
+      ],
+      "use_dynamic_url": false
+    }
+  ]
+}
